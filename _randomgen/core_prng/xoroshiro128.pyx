@@ -20,8 +20,6 @@ cdef extern from "src/xoroshiro128/xoroshiro128.h":
 
     ctypedef s_xoroshiro128_state xoroshiro128_state
 
-    cdef uint64_t xoroshiro128_next(uint64_t *s)  nogil
-
     cdef uint64_t xoroshiro128_next64(xoroshiro128_state *state)  nogil
     cdef uint64_t xoroshiro128_next32(xoroshiro128_state *state)  nogil
     cdef void xoroshiro128_jump(xoroshiro128_state  *state)
