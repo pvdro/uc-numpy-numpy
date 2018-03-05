@@ -21,8 +21,8 @@ cdef extern from "src/threefry/threefry.h":
     ctypedef r123array4x64 threefry4x64_ctr_t
 
     struct s_threefry_state:
-        threefry4x64_key_t *ctr;
-        threefry4x64_ctr_t *key;
+        threefry4x64_ctr_t *ctr;
+        threefry4x64_key_t *key;
         int buffer_pos;
         uint64_t buffer[4];
         int has_uint32
@@ -130,6 +130,11 @@ cdef class ThreeFry:
         else:
             raise ValueError('bits must be 32 or 64')
 
+    def _benchmark(self, Py_ssize_t cnt):
+        cdef Py_ssize_t i
+        for i in range(cnt):
+            self._prng.next_uint64(self._prng.state)
+
     def seed(self, seed=None):
         """
         seed(seed=None, stream=None)
@@ -158,7 +163,7 @@ cdef class ThreeFry:
                 state = random_entropy(8, 'fallback')
             state = state.view(np.uint64)
         else:
-            state = entropy.seed_by_array(seed, 2)
+            state = entropy.seed_by_array(seed, 4)
         # TODO: Need to be able to set the key and counter directly
         for i in range(4):
             self.rng_state.ctr.v[i] = 0
