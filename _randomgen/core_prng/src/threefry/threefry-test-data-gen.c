@@ -45,6 +45,7 @@ int main() {
     printf("Couldn't open file\n");
     return -1;
   }
+  fprintf(fp, "seed, 0x%" PRIx64 "\n", seed);
   for (i = 0; i < N; i++) {
     fprintf(fp, "%d, 0x%" PRIx64 "\n", i, store[i]);
     if (i == 999) {
@@ -71,6 +72,7 @@ int main() {
     printf("Couldn't open file\n");
     return -1;
   }
+  fprintf(fp, "seed, 0x%" PRIx64 "\n", seed);
   for (i = 0; i < N; i++) {
     fprintf(fp, "%d, 0x%" PRIx64 "\n", i, store[i]);
     if (i == 999) {

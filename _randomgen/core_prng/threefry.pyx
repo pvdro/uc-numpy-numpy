@@ -33,7 +33,7 @@ cdef extern from 'src/threefry/threefry.h':
     ctypedef s_threefry_state threefry_state
 
     uint64_t threefry_next64(threefry_state *state)  nogil
-    uint64_t threefry_next32(threefry_state *state)  nogil
+    uint32_t threefry_next32(threefry_state *state)  nogil
     void threefry_jump(threefry_state *state)
     void threefry_advance(uint64_t *step, threefry_state *state)
 
@@ -181,7 +181,6 @@ cdef class ThreeFry:
         """
         if seed is not None and key is not None:
             raise ValueError('seed and key cannot be both used')
-        ub =  2 ** 64
         if key is None:
             if seed is None:
                 try:
@@ -194,12 +193,12 @@ cdef class ThreeFry:
             for i in range(4):
                 self.rng_state.key.v[i] = state[i]
         else:
-            key = int_to_array(key, 'key', 256)
+            key = int_to_array(key, 'key', 256, 64)
             for i in range(4):
                 self.rng_state.key.v[i] = key[i]
 
         counter = 0 if counter is None else counter
-        counter = int_to_array(counter, 'counter', 256)
+        counter = int_to_array(counter, 'counter', 256, 64)
         for i in range(4):
             self.rng_state.ctr.v[i] = counter[i]
 
@@ -248,7 +247,7 @@ cdef class ThreeFry:
     def advance(self, step):
         """Advance the state as-if a specific number of draws have been made"""
         cdef np.ndarray step_a
-        step_a = int_to_array(step, 'step', 256)
+        step_a = int_to_array(step, 'step', 256, 64)
         loc = 0
         threefry_advance(<uint64_t *>step_a.data, self.rng_state)
         return self
