@@ -189,7 +189,7 @@ cdef class PCG64:
                 _seed = <np.ndarray>random_entropy(4, 'fallback')
             _seed = <np.ndarray>_seed.view(np.uint64)
         else:
-            err_msg = 'inc must be a scalar integer between 0 and ' \
+            err_msg = 'seed must be a scalar integer between 0 and ' \
                       '{ub}'.format(ub=ub)
             if not np.isscalar(seed):
                 raise TypeError(err_msg)
