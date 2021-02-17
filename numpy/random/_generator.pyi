@@ -3,7 +3,6 @@ from typing import Any, Callable, Dict, Literal, Optional, Sequence, Tuple, Type
 
 from numpy import (
     bool_,
-    double,
     dtype,
     float32,
     float64,
@@ -13,7 +12,6 @@ from numpy import (
     int64,
     int_,
     ndarray,
-    single,
     uint,
     uint8,
     uint16,
@@ -70,11 +68,9 @@ _DTypeLikeFloat64 = Union[
 ]
 
 class Generator:
-    # COMPLETE
     def __init__(self, bit_generator: BitGenerator) -> None: ...
     def __repr__(self) -> str: ...
     def __str__(self) -> str: ...
-    # Pickling support:
     def __getstate__(self) -> Dict[str, Any]: ...
     def __setstate__(self, state: Dict[str, Any]) -> None: ...
     def __reduce__(self) -> Tuple[Callable[[str], BitGenerator], Tuple[str], Dict[str, Any]]: ...
@@ -102,7 +98,7 @@ class Generator:
     @overload
     def standard_cauchy(self, size: None = ...) -> float: ...  # type: ignore[misc]
     @overload
-    def standard_cauchy(self, size: Optional[_ShapeLike] = ...) -> ndarray[Any, dtype[float64]]: ...
+    def standard_cauchy(self, size: _ShapeLike = ...) -> ndarray[Any, dtype[float64]]: ...
     @overload
     def standard_exponential(  # type: ignore[misc]
         self,
@@ -325,7 +321,7 @@ class Generator:
         size: Optional[_ShapeLike] = ...,
         dtype: Union[_DTypeLikeFloat32, _DTypeLikeFloat64] = ...,
         out: Optional[ndarray[Any, dtype[Union[float32, float64]]]] = ...,
-    ) -> ndarray[Any, dtype[float64]]: ...
+    ) -> ndarray[Any, dtype[Union[float32, float64]]]: ...
     @overload
     def gamma(self, shape: float, scale: float = ..., size: None = ...) -> float: ...  # type: ignore[misc]
     @overload
@@ -455,7 +451,6 @@ class Generator:
         right: _ArrayLikeFloat_co,
         size: Optional[_ShapeLike] = ...,
     ) -> ndarray[Any, dtype[float64]]: ...
-    # Complicated, discrete distributions:
     @overload
     def binomial(self, n: int, p: float, size: None = ...) -> int: ...  # type: ignore[misc]
     @overload
@@ -502,7 +497,6 @@ class Generator:
     def logseries(
         self, p: _ArrayLikeFloat_co, size: Optional[_ShapeLike] = ...
     ) -> ndarray[Any, dtype[int64]]: ...
-    # Multivariate distributions:
     def multivariate_normal(
         self,
         mean: _ArrayLikeFloat_co,
