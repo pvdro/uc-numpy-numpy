@@ -5,8 +5,10 @@ project('f2py_examples', 'c',
 add_languages('fortran')
 
 py_mod = import('python')
-py3 = py_mod.find_installation()
+py3 = py_mod.find_installation('python3')
 py3_dep = py3.dependency()
+message(py3.path())
+message(py3.get_install_dir())
 
 incdir_numpy = run_command(py3,
   ['-c', 'import os; os.chdir(".."); import numpy; print(numpy.get_include())'],
@@ -18,13 +20,19 @@ incdir_f2py = run_command(py3,
     check : true
 ).stdout().strip()
 
+fibby_source = custom_target('fibbymodule.c',
+                            input : ['fib1.f'],
+                            output : ['fibbymodule.c'],
+                            command : [ py3, '-m', 'numpy.f2py', '@INPUT@',
+                            '-m', 'fibby', '--lower' ]
+                            )
+
 inc_np = include_directories(incdir_numpy, incdir_f2py)
 
-py3.extension_module('fib2',
+py3.extension_module('fibby',
            'fib1.f',
-           'fib2module.c',
+           fibby_source,
            incdir_f2py+'/fortranobject.c',
            include_directories: inc_np,
            dependencies : py3_dep,
            install : true)
-
